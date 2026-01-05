@@ -1,12 +1,22 @@
-import { Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 
-import { Button, Paper, Stack } from "@mantine/core";
+import { Button, Flex, Paper, Stack } from "@mantine/core";
 
 export const Sidebar = () => {
+  /**
+   * Using window.location.href bypasses React Router and forces a full browser refresh.
+   * This wipes out the React state, slows down navigation, and ruins the "App" feel.
+   * Let's use Link from React Router to navigate between pages and avoid full page refreshes, and
+   * useLocation from React Router to get the current location.
+   * This way we can have a true SPA experience.
+   */
+  const location = useLocation();
+
   return (
     <Paper
       withBorder
       style={{
+        // we could have used Mantine's Flex here or a css module
         width: 200,
         height: "100vh",
         background: "#f9f9f9",
@@ -14,16 +24,19 @@ export const Sidebar = () => {
       }}
     >
       <Stack>
+        {/* Its fine for now to write <Button two times but for more complex apps with many routes, we could have used a loop */}
         <Button
-          onClick={() => (window.location.href = "/")}
-          variant={window.location.pathname === "/" ? "filled" : "default"}
+          component={Link}
+          to="/"
+          variant={location.pathname === "/" ? "filled" : "default"}
         >
           Homepage
         </Button>
 
         <Button
-          onClick={() => (window.location.href = "/favorites")}
-          variant={window.location.pathname === "/favorites" ? "filled" : "default"}
+          component={Link}
+          to="/favorites"
+          variant={location.pathname === "/favorites" ? "filled" : "default"}
         >
           Favorites
         </Button>
@@ -33,25 +46,15 @@ export const Sidebar = () => {
 };
 
 export const DefaultLayout = () => {
+  /**
+   * removed unnecessary div and style
+   * Simplest way could have been to use Flex from Mantine
+   */
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        width: "100%",
-        height: "100vh",
-      }}
-    >
+    <Flex>
       <Sidebar />
 
-      <div
-        style={{
-          padding: 30,
-          flex: 1,
-        }}
-      >
-        <Outlet />
-      </div>
-    </div>
+      <Outlet />
+    </Flex>
   );
 };
