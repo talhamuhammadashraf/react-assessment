@@ -1,7 +1,12 @@
+import type { FC } from "react";
 import { Card, Text, SimpleGrid, Group, Badge } from "@mantine/core";
 import { FolderActions } from "../FolderActions";
+import type { ViewComponent } from "./types";
 
-export const GridView = ({ items, options }) => {
+/**
+ * We are using typescript so GridView type should be defined and should validate props
+ */
+export const GridView: FC<ViewComponent> = ({ items, options }) => {
   return (
     <SimpleGrid
       cols={{ base: 1, sm: 2, md: 3, lg: 4 }}

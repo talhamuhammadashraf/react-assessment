@@ -1,7 +1,13 @@
+import type { FC } from "react";
 import { Table } from "@mantine/core";
 import { FolderActions } from "../FolderActions";
+import type { ViewComponent } from "./types";
 
-export const TableView = ({ items, options }) => {
+/**
+ * We are using typescript so TableView type should be defined and should validate props
+ */
+
+export const TableView: FC<ViewComponent> = ({ items, options }) => {
   const rows = items.map((item) => (
     <Table.Tr key={item.id}>
       <Table.Td>{item.id}</Table.Td>
@@ -17,9 +23,7 @@ export const TableView = ({ items, options }) => {
       </Table.Td>
       <Table.Td>{item.updatedAt}</Table.Td>
       <Table.Td>
-        <Table.Td>
-          <FolderActions item={item} options={options} />
-        </Table.Td>
+        <FolderActions item={item} options={options} />
       </Table.Td>
     </Table.Tr>
   ));
